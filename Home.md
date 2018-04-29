@@ -7,33 +7,46 @@
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="Beaufort Obstacle Image" width="250"></p>
 
-* Autonomous Surface Vehicle (ASV) platforms are currently limited to military, oil, and high-end research use. 
-* Numerous open source platforms exist for other autonomous platforms, such as drones and land rovers.
-* This project aims to create a viable open-source ASV development platform adapted for uses including but not limited to: research, transport, and environmental monitoring.
+Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research uses. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring by creating an **open-source, modular, cross-application autonomous surface vehicle platform**.
+
+
 # [Methods](#methods)
 ## Path Planning
-Goal: Generate a path of waypoints between the ASV’s start and goal location that is optimized in terms of safety (obstacle clearance) and travel distance.
-Implementation: 
-1. Use GIS software to obtain an obstacle image of the use environment with associated geospatial data.
+
+The goal of the path planning algorithm is to generate a path of waypoints between the ASV’s start and goal location that is optimized in terms of safety (clearance from obstacles) and travel distance. The path planning implementation is comprised of two parts:
+1. Use GIS software to obtain a GeoTiff obstacle image of the use environment with associated geospatial data.
 2. Apply the Fast Marching Square (FM2) algorithm to generate a path of geographic coordinates between the start and goal.
+
 ### GeoTiff Obstacle Image
-* Grayscale image treated as an occupancy grid. 
-  * black pixel = land; white pixel = water
+
+In order for a pre-computed path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. This program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
+
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="250"></p>
 
-* GeoSpatial Data:
-  1. Coordinate System: UTM, Zone 18N
-  2. Northing & Easting coordinates of top, left corner
-  3. Image Resolution: pixel edge = 10m
+Each GeoTiff image contains associated geospatial data that can be used to convert image coordinates of each pixel to geographic coordinates in the real world. This conversion is performed using the [Universal Transverse Mercator (UTM)](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone) coordinate system, which discretizes the Earth into zones that are treated as 2D planar Cartesian coordinate systems. A position on Earth is represented by its UTM Zone and the easting and northing coordinate pair in that zone.
+
+Geospatial data necessary for path planning include:
+ 1. UTM Zone
+ 2. Northing & Easting coordinates of image's top, left corner
+ 3. Image Resolution (real world distance of each pixel edge)
+
+The above information is extracted from the GeoTiff image within the program by use of the [Geospatial Data Abstraction Library (GDAL)](http://www.gdal.org/).
 
 ### Generating Path
-* Gets name by applying the Fast Marching Method (FMM) twice to generate a potential field on a grid.
-* FMM calculates the time that a wave needs to reach every point in free space.
-  * Wave propagates outward from one or numerous source points.
+
+Using the obstacle image described above, the program generates an path of geographic coordinates between the start and goal positions by applying a variation of the Fast Marching Square (FM2) algorithm. A detailed description of the FM2 algorithm and the _Saturated Variation_ implemented in this program is described in the paper [_Fast Marching Methods in Motion Planning_](https://jvgomez.github.io/files/pubs/fm2star.pdf) by Alberto Valero-Gomez et al.
+
+#### The Fast Marching Method
+
+The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single propagation source is displayed in the image below. The wave starts from the blue circle on the right and propagates outward with a constant, and isometric curve lines represent equal arrival times of the wave.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="Beaufort Obstacle Image" height="250"></p>
 
 #### Standard FM2 Algorithm
+
+The standard FM2 gets its name by applying the Fast Marching Method twice to generate a potential field on a grid. Gradient descent is then performed on this potential field to generate an optimal path.
+
+Generalized steps in FM2 path generation:
 
 1. Apply FMM with every occupied cell as a wave source.
     * Waves propagate with constant velocity.
@@ -42,19 +55,16 @@ Implementation:
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Satellite Image" height="250"></p>
 
 2. Apply FMM again, propagating a single wave from the goal position. 
-    * Wave velocity not constant.
-    * Velocity at each cell is equal to the value obtained from the safety map.
+    * Wave velocity not constant; Velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
-    * Generates maximum clearance path.
+    * Generates maximum clearance path (displayed by red line in image below).
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Obstacle Image" height="250"></p>
 
 #### Safety Distance FM2 Modification
 
-* Standard FM2 optimizes only safety.
-  * Prefer optimization of both safety and path distance.
-* Modify FM2 by setting a safety distance at which the ASV is permitted to travel at full velocity.
-  * Safety map values are scaled between [0,1] such that for any distance greater than the safety distance its safety value is 1.
+A maximum clearance path is not optimal in terms of distance, time, or energy for the ASV, and thus the FM2 algorithm should be modified so that it produces a path that is optimized for both safety and path distance. This modification is to incorporate a "safety distance" during Step _1_, such that for any distance greater than the safety distance its safety value is set to 1. Steps _2_ and _3_ are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
+
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Obstacle Image" height="250"></p>
 
 ## Mechanical Design
@@ -79,7 +89,7 @@ Include flow-diagram.
 
 # [Results](#results)
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_FullPath.png" alt="Beaufort Example Path" width="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Zoom1.png" alt="Beaufort Example Path Zoomed" width="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_FullPath.png" alt="Beaufort Example Path" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Zoom1.png" alt="Beaufort Example Path Zoomed" height="250"></p>
 
 # [Future Work](#future)
 * Accounting for currents, modifying the safety map speeds based on current direction.
