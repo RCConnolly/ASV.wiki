@@ -5,7 +5,7 @@
 
 # [Motivation](#motivation)
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="Beaufort Obstacle Image" width="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV" width="250"></p>
 
 Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research uses. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring by creating an **open-source, modular, cross-application autonomous surface vehicle platform**.
 
@@ -21,7 +21,7 @@ The goal of the path planning algorithm is to generate a path of waypoints betwe
 
 In order for a pre-computed path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. This program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="225"></p>
 
 Each GeoTiff image contains associated geospatial data that can be used to convert image coordinates of each pixel to geographic coordinates in the real world. This conversion is performed using the [Universal Transverse Mercator (UTM)](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone) coordinate system, which discretizes the Earth into zones that are treated as 2D planar Cartesian coordinate systems. A position on Earth is represented by its UTM Zone and the easting and northing coordinate pair in that zone.
 
@@ -40,7 +40,7 @@ Using the obstacle image described above, the program generates an path of geogr
 
 The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single propagation source is displayed in the image below. The wave starts from the blue circle on the right and propagates outward with a constant, and isometric curve lines represent equal arrival times of the wave.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="Beaufort Obstacle Image" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="FMM Single Source Example" height="250"></p>
 
 #### Standard FM2 Algorithm
 
@@ -52,30 +52,32 @@ Generalized steps in FM2 path generation:
     * Waves propagate with constant velocity.
     * Creates a safety map with values scaled to a range of [0,1] based on maximum time calculated.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Satellite Image" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="250"></p>
 
 2. Apply FMM again, propagating a single wave from the goal position. 
     * Wave velocity not constant; Velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
     * Generates maximum clearance path (displayed by red line in image below).
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Obstacle Image" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="250"></p>
 
 #### Safety Distance FM2 Modification
 
 A maximum clearance path is not optimal in terms of distance, time, or energy for the ASV, and thus the FM2 algorithm should be modified so that it produces a path that is optimized for both safety and path distance. This modification is to incorporate a "safety distance" during Step _1_, such that for any distance greater than the safety distance its safety value is set to 1. Steps _2_ and _3_ are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Obstacle Image" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Optimized Path" height="250"></p>
 
 ## Mechanical Design
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="Beaufort Obstacle Image" height="250"></p>
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV\ Mechanical\ Flowchart.png" alt="Beaufort Obstacle Image" height="250"></p>
 
 ### Component Overview
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="Pixhawk" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="Underwater Thruster" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/transmitter.jpg" alt="Transmitter" height="250"></p>
 
 * (1) [_Pixhawk 2.1 Standard Set_](https://www.robotshop.com/en/pixhawk-21-standard-set.html) with "triple redundant" IMU system for accelerometer and gyroscope measurements
-* (1) [_Here Global Navigation Satellite System for Pixhawk 2.1_](https://www.robotshop.com/en/here-gnss-pixhawk-21.html)
+* (1) [_Here Global Navigation Satellite System (GNSS) for Pixhawk 2.1_](https://www.robotshop.com/en/here-gnss-pixhawk-21.html)
 * (2) [_T200 Thruster with Basic Electronic Speed Controller_](https://www.robotshop.com/en/t200-thruster-basic-esc.html?gclid=Cj0KCQjw_ODWBRCTARIsAE2_EvXMgzWfVAMtaifKkKSzpIdTQ2GYfi38ULz8O1TJVKiSgouB6B9lMeMaAllwEALw_wcB)
 * (2) [_Kinetik AP Phantom Lithium Iron Battery_](https://www.westmarine.com/buy/kinetik--kinetik-ap-phantom-lithium-iron-battery-app30r--18052068?recordNum=5)
 * (1) [Thruster Commander Motor Controller](https://www.robotshop.com/en/thruster-commander-motor-controller.html)
