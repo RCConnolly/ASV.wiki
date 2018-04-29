@@ -16,13 +16,48 @@ Implementation:
 ### GeoTiff Obstacle Image
 * Grayscale image treated as an occupancy grid. 
   * black pixel = land; white pixel = water
-<p><img src="https://github.com/RCConnolly/ASV/blob/master/images/channels.png" alt="Beaufort Obstacle Image" width="250" align="middle"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="250"></p>
+
 * GeoSpatial Data:
   1. Coordinate System: UTM, Zone 18N
   2. Northing & Easting coordinates of top, left corner
   3. Image Resolution: pixel edge = 10m
 
 ### Generating Path
+* Gets name by applying the Fast Marching Method (FMM) twice to generate a potential field on a grid.
+* FMM calculates the time that a wave needs to reach every point in free space.
+  * Wave propagates outward from one or numerous source points.
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="Beaufort Obstacle Image" height="250"></p>
+
+#### Standard FM2 Algorithm
+
+* Fast Marching Square (FM2) applies the FMM twice.
+1. Apply FMM with every occupied cell as a wave source.
+  * Waves propagate with constant velocity.
+  * Creates a safety map with values scaled to a range of [0,1] based on maximum time calculated.
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Satellite Image" height="250"></p>
+
+2. Apply FMM again, propagating a single wave from the goal position. 
+  * Wave velocity not constant.
+  * Velocity at each cell is equal to the value obtained from the safety map.
+3. Compute gradient descent from the start position to the goal position (the global minimum).
+  * Generates maximum clearance path.
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Obstacle Image" height="250"></p>
+
+#### Safety Distance FM2 Modification
+* Standard FM2 optimizes only safety.
+  * Prefer optimization of both safety and path distance.
+* Modify FM2 by setting a safety distance at which the ASV is permitted to travel at full velocity.
+  * Safety map values are scaled between [0,1] such that for any distance greater than the safety distance its safety value is 1.
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Obstacle Image" height="250"></p>
+
+
+
+
 
 ## Mechanical Design
 # [Results](#results)
