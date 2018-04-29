@@ -53,12 +53,6 @@ Implementation:
 * Modify FM2 by setting a safety distance at which the ASV is permitted to travel at full velocity.
   * Safety map values are scaled between [0,1] such that for any distance greater than the safety distance its safety value is 1.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Obstacle Image" height="250"></p>
-
-
-
-
-
 ## Mechanical Design
 # [Results](#results)
 
