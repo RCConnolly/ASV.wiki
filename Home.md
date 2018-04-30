@@ -4,10 +4,9 @@
 4. [Future Work](#future)
 
 # [Motivation](#motivation)
+<img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV" width="250"></p>
-
-Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research uses. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring by creating an **open-source, modular, cross-application autonomous surface vehicle platform**.
+Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research uses such as the commercial vessel by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring by creating an **open-source, modular, cross-application autonomous surface vehicle platform**.
 
 
 # [Methods](#methods)
@@ -51,28 +50,23 @@ Generalized steps in FM2 path generation:
 1. Apply FMM with every occupied cell as a wave source.
     * Waves propagate with constant velocity.
     * Creates a safety map with values scaled to a range of [0,1] based on maximum time calculated.
-
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="250"></p>
-
 2. Apply FMM again, propagating a single wave from the goal position. 
     * Wave velocity not constant; Velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
     * Generates maximum clearance path (displayed by red line in image below).
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="225"></p>
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="250"></p>
-
-#### Safety Distance FM2 Modification
+#### Safety Distance FM2 Variation
 
 A maximum clearance path is not optimal in terms of distance, time, or energy for the ASV, and thus the FM2 algorithm should be modified so that it produces a path that is optimized for both safety and path distance. This modification is to incorporate a "safety distance" during Step _1_, such that for any distance greater than the safety distance its safety value is set to 1. Steps _2_ and _3_ are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Optimized Path" height="250"></p>
 
 ## Mechanical Design
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="Beaufort Obstacle Image" height="250"></p>
 
 ### Component Overview
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="Pixhawk" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="Underwater Thruster" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/transmitter.jpg" alt="Transmitter" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="Pixhawk" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="Underwater Thruster" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/transmitter.jpg" alt="Transmitter" height="225"></p>
 
 * (1) [_Pixhawk 2.1 Standard Set_](https://www.robotshop.com/en/pixhawk-21-standard-set.html) with "triple redundant" IMU system for accelerometer and gyroscope measurements
 * (1) [_Here Global Navigation Satellite System (GNSS) for Pixhawk 2.1_](https://www.robotshop.com/en/here-gnss-pixhawk-21.html)
@@ -91,6 +85,8 @@ A maximum clearance path is not optimal in terms of distance, time, or energy fo
 // Describe process of flowchart
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV_Flowchart.png" alt="Communication Flowchart" width="700"></p>
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="Beaufort Obstacle Image" height="225"></p>
 
 # [Results](#results)
 
