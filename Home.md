@@ -90,7 +90,7 @@ A maximum clearance path is not optimal in terms of distance, time, or energy fo
 
 # [Results](#results)
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_FullPath.png" alt="Beaufort Example Path" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Zoom1.png" alt="Beaufort Example Path Zoomed" height="250"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ExamplePath.png" alt="Beaufort Example Path" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_FullPath.png" alt="Beaufort Satellite Example Path" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Zoom1.png" alt="Beaufort Example Path Zoomed" height="250"></p>
 
 # [Future Work](#future)
 * Accounting for currents, modifying the safety map speeds based on current direction.
