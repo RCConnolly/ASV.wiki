@@ -54,7 +54,7 @@ Generalized steps in FM2 path generation:
     * Wave velocity not constant; Velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
     * Generates maximum clearance path (displayed by red line in image below).
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="225" width="320"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="225"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="225" width="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="225"></p>
 
 #### Safety Distance FM2 Variation
 
