@@ -1,7 +1,7 @@
 # [Motivation](#motivation)
 <img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
 
-Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research uses such as the commercial vessel by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring by creating an **open-source, modular, cross-application autonomous surface vehicle platform**.
+Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research applications such as the commercial vessel developed by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source, modular, cross-application ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring.
 
 
 # [Methods](#methods)
@@ -9,30 +9,30 @@ Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, o
 
 The goal of the path planning algorithm is to generate a path of waypoints between the ASV’s start and goal location that is optimized in terms of safety (clearance from obstacles) and travel distance. The path planning implementation is comprised of two parts:
 1. Use GIS software to obtain a GeoTiff obstacle image of the use environment with associated geospatial data.
-2. Apply the Fast Marching Square (FM2) algorithm to generate a path of geographic coordinates between the start and goal.
+2. Apply a variation of the Fast Marching Square (FM2) algorithm to generate a path of geographic coordinates between the start and goal.
 
 ### GeoTiff Obstacle Image
 
-In order for a pre-computed path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. This program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
+In order for a pre-computed path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. The program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="225"></p>
 
-Each GeoTiff image contains associated geospatial data that can be used to convert image coordinates of each pixel to geographic coordinates in the real world. This conversion is performed using the [Universal Transverse Mercator (UTM)](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone) coordinate system, which discretizes the Earth into zones that are treated as 2D planar Cartesian coordinate systems. A position on Earth is represented by its UTM Zone and the easting and northing coordinate pair in that zone.
+Each GeoTiff image contains associated geospatial data that can be used to convert image pixel coordinates to geographic coordinates. This conversion is performed using the [Universal Transverse Mercator (UTM)](https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone) coordinate system, which discretizes the Earth into zones that are treated as 2D planar Cartesian coordinate systems. As such, a position on Earth is represented by its UTM Zone and the easting and northing coordinate pair in that zone.
 
 Geospatial data necessary for path planning include:
  1. UTM Zone
  2. Northing & Easting coordinates of image's top, left corner
  3. Image Resolution (real world distance of each pixel edge)
 
-The above information is extracted from the GeoTiff image within the program by use of the [Geospatial Data Abstraction Library (GDAL)](http://www.gdal.org/).
+Using this information, the geographic position in UTM coordinates for any pixel on the image can be calculated. The above information is extracted from the GeoTiff image within the program by use of the [Geospatial Data Abstraction Library (GDAL)](http://www.gdal.org/).
 
-### Generating Path
+### Path Generatation
 
-Using the obstacle image described above, the program generates an path of geographic coordinates between the start and goal positions by applying a variation of the Fast Marching Square (FM2) algorithm. A detailed description of the FM2 algorithm and the _Saturated Variation_ implemented in this program is described in the paper [_Fast Marching Methods in Motion Planning_](https://jvgomez.github.io/files/pubs/fm2star.pdf) by Alberto Valero-Gomez et al.
+Using the obstacle image described above, the program generates a path of geographic coordinates between the start and goal positions by applying a variation of the Fast Marching Square (FM2) algorithm. A detailed description of the FM2 algorithm and the _Saturated Variation_ implemented in this program is presented in the paper [_Fast Marching Methods in Motion Planning_](https://jvgomez.github.io/files/pubs/fm2star.pdf) by Alberto Valero-Gomez et al.
 
 #### The Fast Marching Method
 
-The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single propagation source is displayed in the image below. The wave starts from the blue circle on the right and propagates outward with a constant, and isometric curve lines represent equal arrival times of the wave.
+The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single source wave propagation is displayed in the image below. The wave starts from the blue circle on the right and travels outward with a constant velocity. Isometric curve lines on this image represent equal arrival times of the wave.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="FMM Single Source Example" height="250"></p>
 
