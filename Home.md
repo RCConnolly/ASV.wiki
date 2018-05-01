@@ -64,7 +64,7 @@ A maximum clearance path is not optimal in terms of distance, time, or energy fo
 
 ## Mechanical Design
 
-<img align="right" width="400" src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="UST Commercial ASV">
+<img align="right" width="300" src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="UST Commercial ASV">
 
 The overall design objective of this project was to create a modular platform that can provide autonomous functionality to  any arbitrary small-scale marine vessel, such as a small boat, kayak, or paddle board. For testing purposes, a catamaran-styled vehicle was designed, which included two hulls and a central module that housed the electronics. This design choice optimizes stability for a small craft, and provides a large surface area to mount the central module, as well as any additional sensors and research tools required for specific use cases. 
 	
@@ -75,9 +75,9 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 
 ### Component Overview
 
-<img align="right" width="225" src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="UST Commercial ASV">
+<img align="right" width="200" src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="UST Commercial ASV">
 
-<img align="right" width="225" src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="UST Commercial ASV">
+<img align="right" width="200" src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="UST Commercial ASV">
 
 * (1) [_Pixhawk 2.1 Standard Set_](https://www.robotshop.com/en/pixhawk-21-standard-set.html) with "triple redundant" IMU system for accelerometer and gyroscope measurements
 * (1) [_Here Global Navigation Satellite System (GNSS) for Pixhawk 2.1_](https://www.robotshop.com/en/here-gnss-pixhawk-21.html)
@@ -88,7 +88,7 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 
 ### System Integration
 
-<img align="right" src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="550">
+<img align="right" src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="450">
 
 The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/planner/index.html#home), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown right). Some notable features of the APM Planner include:
 * Loading firmware to the Pixhawk flight controller for connectivity to the ASV
