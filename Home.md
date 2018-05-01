@@ -1,7 +1,7 @@
 # [Motivation](#motivation)
 <img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
 
-Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research applications such as the commercial vessel developed by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source, modular, cross-application ASV developmental platform adapted for uses including but not limited to research, transport, and environmental monitoring.
+Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research applications such as the commercial vessel developed by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source, modular ASV development platform adapted for uses including but not limited to research, transport, and environmental monitoring.
 
 
 # [Methods](#methods)
@@ -32,28 +32,28 @@ Using the obstacle image described above, the program generates a path of geogra
 
 #### The Fast Marching Method
 
-The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single source wave propagation is displayed in the image below. The wave starts from the blue circle on the right and travels outward with a constant velocity. Isometric curve lines on this image represent equal arrival times of the wave.
+The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, which calculates the time that a wave needs to reach every point in free space. This wave can be propagated from either one or numerous source points, and an example of a single source wave propagation is displayed in the image below. In this example, the wave starts from the blue circle on the right and travels outward with a constant velocity. Isometric curve lines on this image represent equal arrival times of the wave.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/X_FMM.png" alt="FMM Single Source Example" height="250"></p>
 
 #### Standard FM2 Algorithm
 
-The standard FM2 gets its name by applying the Fast Marching Method twice to generate a potential field on a grid. Gradient descent is then performed on this potential field to generate an optimal path.
+The standard FM2 gets its name by applying the Fast Marching Method twice to generate a potential field on a grid. Gradient descent is then performed on this potential field to generate a maximum clearance path.
 
 Generalized steps in FM2 path generation:
 
 1. Apply FMM with every occupied cell as a wave source.
     * Waves propagate with constant velocity.
-    * Creates a safety map with values scaled to a range of [0,1] based on maximum time calculated.
+    * Creates a safety map (middle image) with values scaled to a range of [0,1] based on maximum arrival time.
 2. Apply FMM again, propagating a single wave from the goal position. 
-    * Wave velocity not constant; Velocity at each cell is equal to the value obtained from the safety map.
+    * Wave velocity not constant; velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
-    * Generates maximum clearance path (displayed by red line in image below).
+    * Generates maximum clearance path (displayed by red line in right image below).
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="225" width="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="225"></p>
 
 #### Safety Distance FM2 Variation
 
-A maximum clearance path is not optimal in terms of distance, time, or energy for the ASV, and thus the FM2 algorithm should be modified so that it produces a path that is optimized for both safety and path distance. This modification is to incorporate a "safety distance" during Step _1_, such that for any distance greater than the safety distance its safety value is set to 1. Steps _2_ and _3_ are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
+A maximum clearance path is not optimal in terms of distance, travel time, or energy consumption of the ASV, and thus the FM2 algorithm should be modified to be better adapted for the ASV's application. Particularly, a desired path for the ASV is one that minimizes travel distance while maintaining a sufficiently safe clearance distance from obstacles. To accomplish this, Step 1 of the FM2 algorithms is modified to incorporate a "safety distance", such that any obstacle clearance greater than the safety distance will have a safety value of 1. Steps 2 and 3 are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m for the example obstacle image, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Optimized Path" height="300"></p>
 
@@ -61,12 +61,11 @@ A maximum clearance path is not optimal in terms of distance, time, or energy fo
 
 <img align="right" width="300" src="https://github.com/RCConnolly/ASV/wiki/images/Catamaran_Proto.png" alt="UST Commercial ASV">
 
-The overall design objective of this project was to create a modular platform that can provide autonomous functionality to  any arbitrary small-scale marine vessel, such as a small boat, kayak, or paddle board. For testing purposes, a catamaran-styled vehicle was designed, which included two hulls and a central module that housed the electronics. This design choice optimizes stability for a small craft, and provides a large surface area to mount the central module, as well as any additional sensors and research tools required for specific use cases. 
+The overall design objective of this project was to create a modular platform that can provide autonomous functionality to  any arbitrary small-scale marine vessel, such as a boat, kayak, or paddle board. For testing purposes, a catamaran-styled vehicle was designed, which included two hulls and a center module that housed the electronics. This design choice optimizes stability for a small craft, and provides a large surface area to mount the center module and any additional sensors or equipment required for specific use cases. 
 	
-The center module is made out of styrofoam, hardened with a semi-rigid coating, and contains the various electronics. Two waterproof boat hatches were installed onto the center module to house the electronic components, with one side designated as completely waterproof and the other side as water resistant. The water resistant compartment contains all ports to outside components such as thrusters and sensors. Commercial quick-release GoPro mounts were epoxied to the hulls that allow for easy attachment to metal bars drilled into the bottom of the center module.
+The center module is made out of styrofoam, hardened with a semi-rigid coating. Two waterproof boat hatches were installed onto the center module to house the electronic components, with one side designated as completely waterproof and the other side as water resistant. The water resistant compartment contains all ports to outside components such as thrusters and sensors. Commercial quick-release GoPro mounts were epoxied to the hulls that allow for easy attachment to metal bars drilled into the bottom of the center module.
 
-BlueRobotics T200 underwater thrusters were chosen for their small size, powerful thrust, and speed control. For our testing vehicle, each thruster was attached to one of the inflatable hulls, but they could be mounted to whatever is being used as a hull via GoPro mounts.
-
+BlueRobotics T200 underwater thrusters were chosen for their small size, powerful thrust, and speed control. For our testing vehicle, each thruster was attached to one of the inflatable hulls, but they could be mounted to whatever is being used as a hull.
 
 ### Component Overview
 
@@ -82,15 +81,15 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 
 ### System Integration
 
-The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/planner/index.html#home), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown right). Some notable features of the APM Planner include:
-* Loading firmware to the Pixhawk flight controller for connectivity to the ASV
-* Planning, saving, and loading autonomous missions.
+The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/planner/index.html#home), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown below). Some notable features of the APM Planner include:
+* Loading firmware to the Pixhawk flight controller for connectivity to the ASV.
+* Planning, saving, and loading waypoint files for autonomous missions.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="550"></p>
 
 <br>
 
-The process flow chart for generating a path of waypoints for autonomous navigation is displayed below. First, the user runs the path computing program from the terminal, providing the path names of the points file containing the start and goal positions and of the GeoTiff obstacle image. The program then generates a path file that can later be uploaded to the APM Planner. Once the path is uploaded, the APM Planner communicates the waypoints to the flight controller on-board the ASV which provides speed commands to the thrusters.
+The process flow chart for generating a path of waypoints for autonomous navigation is displayed below. First, the user runs the path computing program from the terminal, providing as arguments the path names of the text file containing the start and goal positions and of the GeoTiff obstacle image. The program then generates a waypoint path file that can later be uploaded to the APM Planner. Once the path is uploaded, the APM Planner communicates the waypoints to the Pixhawk flight controller on-board the ASV which provides speed commands to the thrusters.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV_Flowchart.png" alt="Communication Flowchart" width="700"></p>
 
