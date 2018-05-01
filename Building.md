@@ -1,4 +1,3 @@
-# Building
 This code uses C++11 so a compiler g++ 4.8 or equivalent is required. All testing has been done using Ubuntu 14.04 LTS.
 
 ## Dependencies
