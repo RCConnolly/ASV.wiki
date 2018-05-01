@@ -1,7 +1,3 @@
-1. [Motivation](#motivation)
-2. [Methods](#methods)
-3. [Future Work](#future)
-
 # [Motivation](#motivation)
 <img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
 
