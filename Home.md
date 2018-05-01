@@ -95,6 +95,7 @@ The process flow chart for generating a path of waypoints for autonomous navigat
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV_Flowchart.png" alt="Communication Flowchart" width="700"></p>
 
 # [Future Work](#future)
+
 * Accounting for currents, modifying the safety map speeds based on current direction.
 * Obey right-of-way rules for boaters so that the ASV will behave as other boaters would expect it do in potential collision situations.
 * Accounting for water currents - incorporate into the "safety grid" somehow
