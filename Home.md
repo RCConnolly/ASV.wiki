@@ -76,7 +76,6 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 ### Component Overview
 
 <img align="right" width="200" src="https://github.com/RCConnolly/ASV/wiki/images/pixhawk_set.jpg" alt="UST Commercial ASV">
-
 <img align="right" width="200" src="https://github.com/RCConnolly/ASV/wiki/images/thrusters.jpg" alt="UST Commercial ASV">
 
 * (1) [_Pixhawk 2.1 Standard Set_](https://www.robotshop.com/en/pixhawk-21-standard-set.html) with "triple redundant" IMU system for accelerometer and gyroscope measurements
@@ -88,11 +87,11 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 
 ### System Integration
 
-<img align="right" src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="450">
-
 The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/planner/index.html#home), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown right). Some notable features of the APM Planner include:
 * Loading firmware to the Pixhawk flight controller for connectivity to the ASV
 * Planning, saving, and loading autonomous missions.
+
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="550"></p>
 
 <br>
 
