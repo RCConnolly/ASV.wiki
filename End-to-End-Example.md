@@ -1,9 +1,12 @@
-This example walks through the step-by-step process of generating a path between start and goal positions from an obstacle map, and uploading that path to the ArduPilot Mission Planner software.
+This example walks through the step-by-step process of generating a path between two positions on opposite sides of a peninsula at Jordan Lake in North Carolina and uploading that path to the ArduPilot Mission Planner software.
 
 ### Set-Up:
-Before running the path planning programming and uploading to the APM planner, it is necessary to have a points text file containing the start and goal positions in decimal degrees latitude/longitude format as well as an obstacle image of the use environment (both GeoTiff and PNG formats, with the same path name excluding the file format extension).
 
-The first line of the points file represents the start position, and the second line represents the goal. The positions for this example are:
+This example assumes that the project has already been cloned from GitHub and successfully built and compiled according to the [Building](https://github.com/RCConnolly/ASV/wiki/Building) documentation.
+
+Before running the path planning program, it is necessary to have a points text file containing the start and goal positions in latitude/longitude decimal degrees format as well as an obstacle image of the use environment in both GeoTiff and PNG formats. The GeoTiff is required to parse through the geospatial data for coordinate conversion, while the PNG is necessary to generate the potential field and path. Both image files should have the same name except for their file extensions.
+
+The first line of the points file represents the start position, and the second line represents the goal. The latitude/longitude positions for this example are:
 
 ```
 35.736326 -79.033758
@@ -12,18 +15,17 @@ The first line of the points file represents the start position, and the second 
 
 The obstacle image and a screen capture of its satellite overly using ArcGIS software is shown below.
 
-<p align="center"><img src="images/jordan_lake.png width="300"> <img src="images/JordanOutline.png" width="300"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/jordan_lake.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/JordanOutline.png" height="300"></p>
 
 ### Path Computing Steps:
-1. In the Ubuntu terminal, move to the ASV home directory cloned from GitHub.
-2. Move to the build directory. If build directory does not yet exist, create it as described in [Building](https://github.com/RCConnolly/ASV/wiki/Building).
-3. Run the executable by typing the following command:
+1. In the Ubuntu terminal, move to the ASV build directory created from the [Building](https://github.com/RCConnolly/ASV/wiki/Building) documentation.
+2. Run the executable by typing the following command:
 
-`$ ./computePath ../examples/Jordan_Lake/jordan_lake.tif ../examples/Jordan_Lake/points_around_peninsula.txt 60 20`
+    `$ ./computePath ../examples/Jordan_Lake/jordan_lake.tif ../examples/Jordan_Lake/points_around_peninsula.txt 60 20`
 
+3. A window will pop up displaying the generated path and potential field (shown below). The following output should also be printed to the terminal once the pop-up window is closed.
 
-
-4. A window will pop up displaying the generated path and potential field. The following output should also be printed to the terminal once the pop-up window is closed.
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_map.png" width="250"></p>
 
 ```
 $ Reading lat/long of start and goal positions... finished.
@@ -31,22 +33,38 @@ $ Parsing GeoTiff image... finished.
 $ Computing path... finished.
 $ Printed waypoint file to path.txt
 ```
-6. Save the generated path.txt file to a directory that can be accessed by the APM Planner.
+4. A waypoint text file named "path.txt" will be generated that is formatted according to [MAVLINK Waypoint Protocol](http://qgroundcontrol.org/mavlink/waypoint_protocol#waypoint_file_format) required by the APM Planner. Save this file to a directory that can be accessed by the APM Planner.
+
+    **Waypoint File Format**
+    ```
+    QGC WPL <VERSION>
+    <INDEX> <CURRENT WP> <COORD FRAME> <COMMAND> <PARAM1> <PARAM2> <PARAM3> <PARAM4> <PARAM5/X/LONGITUDE> 
+    <PARAM6/Y/LATITUDE> <PARAM7/Z/ALTITUDE> <AUTOCONTINUE>
+    ```
+
+    **Jordan Lake Example Waypoints**
+    <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_txt.png" width="600"></p>
+
 
 ### Autonomous Navigation Steps:
 1. Open the APM Planner software.
-2. Select "Flight Plan" > "Edit Waypoints" > "Load WPs".
-4. Choose the waypoint file previously generated.
-5. Adjust the map display to show the uploaded waypoints on the satellite image.
+2. Select "Flight Plan" > "Edit Waypoints". The APM Planner should display a similar screen to the one shown below.
+
+    <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/APM_blank.png" width="700"></p>
+
+3. Select "Load WPs" and choose the waypoint file previously generated. Once uploaded, the APM Planner should look like this.
+
+    <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/APM_jordan_uploaded.png" width="600"></p>
 
 
-Terminal Commands
-* code snippet of commands
-* pictures of obstacle image, point file, and path file
+4. Adjust the map display to show the uploaded waypoints on the satellite image. The path is displayed below, with increasing zoom to better illustrate individual waypoints. As one can see in the second two images, the path moves away from the shore until it reaches the appropriate safety distance and then progresses toward the goal.
 
-Uploading to APM
-* how to upload
-* explanation of waypoint radius
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_full.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom1.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom2.png" height="300"></p>
+
+The yellow circle at each point illustrates the waypoint target, which is centered at each point's position with a radius of 5m. Once the ASV's position enters the target circle, that waypoint is considered completed and the ASV will then move toward the next waypoint.
+
+### Results:
 
 Video/Images
 * is there a way to track and plot the path that the ASV takes?
+* attach camera to ASV? follow with drone?
