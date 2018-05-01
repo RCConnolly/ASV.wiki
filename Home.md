@@ -1,7 +1,6 @@
 1. [Motivation](#motivation)
 2. [Methods](#methods)
-3. [Results](#results)
-4. [Future Work](#future)
+3. [Future Work](#future)
 
 # [Motivation](#motivation)
 <img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
@@ -99,12 +98,8 @@ The process flow chart for generating a path of waypoints for autonomous navigat
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV_Flowchart.png" alt="Communication Flowchart" width="700"></p>
 
-
-
-# [Results](#results)
-
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_FullPath.png" alt="Beaufort Satellite Example Path" height="250"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Zoom1.png" alt="Beaufort Example Path Zoomed" height="250"></p>
-
 # [Future Work](#future)
 * Accounting for currents, modifying the safety map speeds based on current direction.
 * Obey right-of-way rules for boaters so that the ASV will behave as other boaters would expect it do in potential collision situations.
+* Accounting for water currents - incorporate into the "safety grid" somehow
+* Accounting for dynamics & uncertainty in the vehicle's movement.
