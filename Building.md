@@ -31,7 +31,11 @@ The remaining dependendcies are Boost, imagemagick, and CImg which can be instal
 
 ## Compiling & Running
 
-From the home ASV directory, type the following commands to compile the executable. This will create a _build_ directory, generate a Makefile using CMake, and then compile the script into an executable within the _build_ directory called _computePath_.
+Once the dependencies have been installed, the project must be cloned from the Git repository. This can simply be accomplished by creating and moving to a directory that you would like to save the project in and then typing the following command from the terminal:
+
+`git clone https://github.com/RCConnolly/ASV.git` 
+
+Now move into the ASV home directory and type the following commands to compile the executable. This will create a _build_ directory, generate a Makefile using CMake, and then compile the script into an executable within the _build_ directory called _computePath_.
 
 ```
 $ mkdir build
