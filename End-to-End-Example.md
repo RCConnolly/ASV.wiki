@@ -61,6 +61,9 @@ The obstacle image and a screen capture of its satellite overly using ArcGIS sof
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_full.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom1.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom2.png" height="300"></p>
 
+5. Tune parameters such as STUB, STUB , STUB
+6. Other directions to start the mission: connect (arming?), etc
+
 ### Results:
 
 Video/Images
