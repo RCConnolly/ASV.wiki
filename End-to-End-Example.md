@@ -61,11 +61,14 @@ The obstacle image and a screen capture of its satellite overly using ArcGIS sof
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_full.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom1.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom2.png" height="300"></p>
 
-5. Tune parameters such as STUB, STUB , STUB
-6. Other directions to start the mission: connect (arming?), etc
+5. Before proceeding, the Pixhawk autopilot should already be setup and calibrated for the ASV. Now connect the Pixhawk to the APM Planner. Use the following links for detailed instructions on completing these steps:
+    * [setup autopilot](http://ardupilot.org/planner2/docs/autopilot-setup.html#autopilot-setup)
+    * [connect autopilot](http://ardupilot.org/planner2/docs/connect-autopilot.html#connect-autopilot)
+
+6. With the Pixhawk calibrated and connected, simply select "Write" from the APM Planner which will send the waypoints to the the Pixhawk and save them to its on-board memory.
+
+7. Switch the ASV to [AUTO mode](http://ardupilot.org/copter/docs/auto-mode.html), which will cause the ASV to start its autonomous mission.
 
 ### Results:
 
-Video/Images
-* is there a way to track and plot the path that the ASV takes?
-* attach camera to ASV? follow with drone?
+TBD: Videos/Images
