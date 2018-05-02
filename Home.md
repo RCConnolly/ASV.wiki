@@ -20,7 +20,7 @@ The goal of the path planning algorithm is to generate a path of waypoints betwe
 
 ### GeoTiff Obstacle Image
 
-In order for a pre-computed path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. The program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
+In order for a path to be generated, the program requires some amount of _a priori_ knowledge of the ASV's use environment. The program obtains such information from a binary GeoTiff image, in which black pixels represent occupied cells (land) and white pixels represent free space (water). An example GeoTiff image of the Duke Marine Lab's location in Beaufort, NC is displayed below alongside a satellite overlay of the image's free space. Obtaining such an image can be done using software such as [ArcGIS](https://www.arcgis.com/features/index.html).
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Satellite.png" alt="Beaufort Satellite Image" height="225"></p>
 
@@ -45,22 +45,20 @@ The basis of the FM2 algorithm is the Fast Marching Method (FMM) algorithm, whic
 
 #### Standard FM2 Algorithm
 
-The standard FM2 gets its name by applying the Fast Marching Method twice to generate a potential field on a grid. Gradient descent is then performed on this potential field to generate a maximum clearance path.
-
-Generalized steps in FM2 path generation:
+The standard FM2 gets its name by applying the Fast Marching Method twice to generate a potential field on a grid. Gradient descent is then performed on this potential field to generate a maximum clearance path. Generalized steps of the FM2 path generation are as follows:
 
 1. Apply FMM with every occupied cell as a wave source.
     * Waves propagate with constant velocity.
-    * Creates a safety map (middle image) with values scaled to a range of [0,1] based on maximum arrival time.
+    * Creates a safety map (second image, below) with clearance values scaled to a range of [0,1] based on maximum arrival time. Locations farther away from obstacles have a larger clearance value.
 2. Apply FMM again, propagating a single wave from the goal position. 
     * Wave velocity not constant; velocity at each cell is equal to the value obtained from the safety map.
 3. Compute gradient descent from the start position to the goal position (the global minimum).
-    * Generates maximum clearance path (displayed by red line in right image below).
+    * Generates maximum clearance path (displayed by red line in third image below).
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_BW.png" alt="Beaufort Obstacle Image" height="225"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_Safety.png" alt="Beaufort Safety Map" height="225" width="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_ClearancePath.png" alt="Beaufort Clearance Path" height="225"></p>
 
 #### Safety Distance FM2 Variation
 
-A maximum clearance path is not optimal in terms of distance, travel time, or energy consumption of the ASV, and thus the FM2 algorithm should be modified to be better adapted for the ASV's application. Particularly, a desired path for the ASV is one that minimizes travel distance while maintaining a sufficiently safe clearance distance from obstacles. To accomplish this, Step 1 of the FM2 algorithms is modified to incorporate a "safety distance", such that any obstacle clearance greater than the safety distance will have a safety value of 1. Steps 2 and 3 are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m for the example obstacle image, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
+A maximum clearance path is not optimal in terms of distance, travel time, or energy consumption of the ASV, and thus the FM2 algorithm should be modified to be better adapted for the ASV's application. Particularly, a desired path for the ASV is one that minimizes travel distance while maintaining a sufficiently safe clearance distance from obstacles. To accomplish this, Step 1 of the FM2 algorithm is modified to incorporate a "safety distance", such that any location with an obstacle clearance greater than the safety distance will have a safety value of 1. Steps 2 and 3 are performed exactly the same as the standard FM2 approach described above. Setting the safety distance to 60m for the example obstacle image, the modified FM2 algorithm generates the path displayed below for the same start and goal positions.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Beaufort_OptimizedPath.png" alt="Beaufort Optimized Path" height="300"></p>
 
@@ -89,20 +87,18 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 ### System Integration
 
 The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner 2.0](http://ardupilot.org/copter/docs/common-choosing-a-ground-station.html), which acts as the system's Ground Control Station. The APM Planner 2.0 was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown below) available for Windows, Mac OS X, and Linux. Some notable features of the APM Planner include:
-* Loading firmware to the Pixhawk flight controller for connectivity to the ASV.
+* Loading firmware to the Pixhawk flight controller for wireless connectivity to the ASV.
 * Tools for calibrating the Pixhawk's accelerometer, compass, and radio.
 * Planning, saving, and loading waypoint files for autonomous missions.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="550"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="650"></p>
 
 <br>
 
-The process flow chart for generating a path of waypoints for autonomous navigation is displayed below. First, the user runs the path computing program from the terminal, providing as arguments the path names of the text file containing the start and goal positions and of the GeoTiff obstacle image. The program then generates a waypoint path file that can later be uploaded to the APM Planner. Once the path is uploaded, the APM Planner communicates the waypoints to the Pixhawk flight controller on-board the ASV which provides speed commands to the thrusters.
+The process flow chart for generating a path of waypoints for autonomous navigation is displayed below. First, the user runs the path computing program from the terminal, providing as arguments the path names of the text file containing the start and goal positions and of the GeoTiff obstacle image. The program then generates a waypoint path file that can later be uploaded to the APM Planner. Once the path is uploaded, the APM Planner communicates the waypoints to the Pixhawk flight controller on-board the ASV which provides speed commands to the thrusters based on internal GPS feedback control.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/ASV_Flowchart.png" alt="Communication Flowchart" width="700"></p>
 
 # [Future Work](#future)
 
-* **Accounting for currents**: Due to the small size and weight of most ASV's, water currents can greatly affect the vehicle's trajectory, causing increased travel time/distance and possibly mission failure. A potential adjustment to the planner to account for known currents is to modify the safety map by averaging its clearance values with a scaled "control" value based on current speeds. For locations with a current speed magnitude greater than the maximum ASV speed, its control value would be set to 0, indicating that the ASV would not be able to overcome the current in that area. As such, locations with no current would be assigned a control value of 1, while current speeds in between these limits would be scaled based on the maximum ASV speed. Taking an average of the scaled safety values and current values will result in a new safety map, from which a path can be generated by following Steps 2 and 3 the same as before. Instead of simply averaging the values in each cell, a safer solution would be to set the safety value to zero whenever the control value is also zero, and average the values when control is not 0. This modification will result in paths that avoid areas of high current speeds, which provides maximum control for the vehicle. For environments with a lot of strong currents, this approach may return no solution even if one exists; however, this may be preferred over letting the ASV be at the mercy of the currents and hoping that it is pushed into an area that allows it to reach the goal. A more robust and complex solution could exploit the directionality of current velocities by guiding the ASV toward currents that are traveling toward the goal for faster arrival times.
-
-* **Obey right-of-way rules**: Small scale ASV's do not pose much of a danger to other marine vessels; however, larger ASV platforms would benefit by incorporating "right-of-way" boating rules. Therefore, in potential collision situations with other boaters the ASV's obstacle avoidance would act as aspected by a human driver.
+* **Accounting for currents**: Due to the small size and weight of most ASV's, water currents can greatly affect the vehicle's trajectory, causing increased travel time/distance and possibly mission failure. A potential adjustment to the planner to account for known currents is to modify the safety map in Step 1 by incorporating a "control" value based on current speeds in addition to the existing clearance value. For locations with a current speed greater than the maximum ASV speed, its control value would be set to 0, indicating that the ASV's thrusters would not be able to overcome the current in that area. Locations with no current would be assigned a control value of 1, and locations with speeds within these limits would have a control value scaled based on the maximum ASV speed. The safest solution would be to then set the safety value to zero whenever the control value is also zero, and otherwise average the clearance and control values for a resulting safety value. This modification will result in paths that avoid areas of high current speeds, which provides maximum control for the vehicle. For environments with a lot of strong currents, this approach may return no solution even if one exists; however, this may be preferred over letting the ASV be at the mercy of the currents and hoping that it is pushed into an area that allows it to reach the goal. A more robust and complex solution could exploit the directionality of current velocities by guiding the ASV into currents that are traveling toward the goal for faster arrival times.
