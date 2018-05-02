@@ -81,9 +81,10 @@ BlueRobotics T200 underwater thrusters were chosen for their small size, powerfu
 
 ### System Integration
 
-The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/planner/index.html#home), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown below). Some notable features of the APM Planner include:
+The autonomous path planning for this project was designed for use with the [ArduPilot Mission (APM) Planner](http://ardupilot.org/copter/docs/common-choosing-a-ground-station.html), which acts as the system's Ground Control Station. The APM Planner was chosen because it is an open-source application that provides functionality for system integration and an intuitive user-interface (shown below). Some notable features of the APM Planner include:
 * Loading firmware to the Pixhawk flight controller for connectivity to the ASV.
 * Planning, saving, and loading waypoint files for autonomous missions.
+* Parameter tuning...
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/GCS.jpg" alt="Beaufort Obstacle Image" width="550"></p>
 
