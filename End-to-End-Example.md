@@ -57,7 +57,7 @@ The obstacle image and a screen capture of its satellite overly using ArcGIS sof
     <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/APM_jordan_uploaded.png" width="600"></p>
 
 
-4. Adjust the map display to show the uploaded waypoints on the satellite image. The path is displayed by the images below, with increasing zoom to better illustrate individual waypoints. As one can see in the second two images, the path moves away from the shore until it reaches the appropriate safety distance and then progresses toward the goal. The yellow circle at each point illustrates the waypoint target, which is centered at each point's position with a radius of 5m. Once the ASV's position enters the target circle, that waypoint is considered completed and the ASV will then move toward the next waypoint.
+4. Adjust the map display to show the uploaded waypoints on the satellite image. The path is displayed by the images below, with increasing zoom to better illustrate individual waypoints. As one can see in the second two images, the path moves away from the shore until it reaches the appropriate safety distance and then progresses toward the goal. The yellow circle at each point illustrates the waypoint target area.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_full.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom1.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom2.png" height="300"></p>
 
