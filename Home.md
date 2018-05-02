@@ -1,7 +1,14 @@
 # [Motivation](#motivation)
 <img align="right" width="250" src="https://github.com/RCConnolly/ASV/wiki/images/UST_CommercialASV.png" alt="UST Commercial ASV">
 
-Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research applications such as the commercial vessel developed by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source, modular ASV development platform adapted for uses including but not limited to research, transport, and environmental monitoring.
+Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, oil, and high-end research applications such as the commercial vessel developed by [ASV Global](https://www.asvglobal.com/product/c-worker-4/) shown right. Open source development platforms such as Arducopter have helped bring other autonomous platforms, such as drones and land rovers, to everyday citizens. This project aims to create a viable open source, modular ASV development platform adapted for uses including but not limited to research, transport, and environmental monitoring. This project was developed as a term project by senior Mechanical Engineering students at Duke University. Team members include:
+* Steven Burcat
+* [Ryan Connolly](https://www.linkedin.com/in/ryanconnolly2018/)
+* Henrik Cox
+* Joel Kelly
+* Sam Kelly
+* Chris Mothrop
+* Varun Shankar
 
 
 # [Methods](#methods)
