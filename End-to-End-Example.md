@@ -15,7 +15,7 @@ The first line of the points file represents the start position, and the second 
 
 The obstacle image and a screen capture of its satellite overly using ArcGIS software are shown below.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/jordan_lake.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/JordanOutline.png" height="300"></p>
+<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/jordan_lake.png" height="275"> <img src="https://github.com/RCConnolly/ASV/wiki/images/JordanOutline.png" height="275"></p>
 
 ### Path Computing Steps:
 1. In the Ubuntu terminal, move to the ASV build directory created from the [Building](https://github.com/RCConnolly/ASV/wiki/Building) documentation.
