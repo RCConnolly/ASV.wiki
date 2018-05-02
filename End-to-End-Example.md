@@ -4,7 +4,7 @@ This example walks through the step-by-step process of generating a path between
 
 This example assumes that the project has already been cloned from GitHub and successfully built and compiled according to the [Building](https://github.com/RCConnolly/ASV/wiki/Building) documentation.
 
-Before running the path planning program, it is necessary to have a points text file containing the start and goal positions in latitude/longitude decimal degrees format as well as an obstacle image of the use environment in both GeoTiff and PNG formats. The GeoTiff is required to parse through the geospatial data for coordinate conversion, while the PNG is necessary to generate the potential field and path. Both image files should have the same name except for their file extensions.
+Before running the path planning program, it is necessary to have a text file containing the start and goal positions in latitude/longitude decimal degrees format as well as an obstacle image of the use environment in both GeoTiff and PNG formats. The GeoTiff format is required to parse through the geospatial data for coordinate conversion, while the PNG is necessary to generate the potential field and path on the image. Both image files should have the same name except for their file extensions.
 
 The first line of the points file represents the start position, and the second line represents the goal. The latitude/longitude positions for this example are:
 
@@ -13,26 +13,26 @@ The first line of the points file represents the start position, and the second 
 35.735052 -79.043251
 ```
 
-The obstacle image and a screen capture of its satellite overly using ArcGIS software is shown below.
+The obstacle image and a screen capture of its satellite overly using ArcGIS software are shown below.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/jordan_lake.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/JordanOutline.png" height="300"></p>
 
 ### Path Computing Steps:
 1. In the Ubuntu terminal, move to the ASV build directory created from the [Building](https://github.com/RCConnolly/ASV/wiki/Building) documentation.
-2. Run the executable by typing the following command:
+2. Run the executable by typing the following command. The last two arguments of this command specify the safety distance (in meters) and the preferred distance between waypoints (in meters).
 
     `$ ./computePath ../examples/Jordan_Lake/jordan_lake.tif ../examples/Jordan_Lake/points_around_peninsula.txt 60 20`
 
 3. A window will pop up displaying the generated path and potential field (shown below). The following output should also be printed to the terminal once the pop-up window is closed.
 
-<p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_map.png" width="250"></p>
+    <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_map.png" width="250"></p>
 
-```
-$ Reading lat/long of start and goal positions... finished.
-$ Parsing GeoTiff image... finished.
-$ Computing path... finished.
-$ Printed waypoint file to path.txt
-```
+    ```
+    $ Reading lat/long of start and goal positions... finished.
+    $ Parsing GeoTiff image... finished.
+    $ Computing path... finished.
+    $ Printed waypoint file to path.txt
+    ```
 4. A waypoint text file named "path.txt" will be generated that is formatted according to [MAVLINK Waypoint Protocol](http://qgroundcontrol.org/mavlink/waypoint_protocol#waypoint_file_format) required by the APM Planner. Save this file to a directory that can be accessed by the APM Planner.
 
     **Waypoint File Format**
@@ -57,11 +57,9 @@ $ Printed waypoint file to path.txt
     <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/APM_jordan_uploaded.png" width="600"></p>
 
 
-4. Adjust the map display to show the uploaded waypoints on the satellite image. The path is displayed below, with increasing zoom to better illustrate individual waypoints. As one can see in the second two images, the path moves away from the shore until it reaches the appropriate safety distance and then progresses toward the goal.
+4. Adjust the map display to show the uploaded waypoints on the satellite image. The path is displayed by the images below, with increasing zoom to better illustrate individual waypoints. As one can see in the second two images, the path moves away from the shore until it reaches the appropriate safety distance and then progresses toward the goal. The yellow circle at each point illustrates the waypoint target, which is centered at each point's position with a radius of 5m. Once the ASV's position enters the target circle, that waypoint is considered completed and the ASV will then move toward the next waypoint.
 
 <p align="center"><img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_full.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom1.png" height="300"> <img src="https://github.com/RCConnolly/ASV/wiki/images/Jordan_path_zoom2.png" height="300"></p>
-
-The yellow circle at each point illustrates the waypoint target, which is centered at each point's position with a radius of 5m. Once the ASV's position enters the target circle, that waypoint is considered completed and the ASV will then move toward the next waypoint.
 
 ### Results:
 
