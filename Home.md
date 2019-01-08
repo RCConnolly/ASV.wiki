@@ -5,6 +5,7 @@ Autonomous Surface Vehicle (ASV) platforms are largely restricted to military, o
 * Steven Burcat
 * [Ryan Connolly](https://www.linkedin.com/in/ryanconnolly2018/)
 * Henrik Cox
+* Catherine Farmer
 * Joel Kelly
 * Sam Kelly
 * Chris Mothrop
